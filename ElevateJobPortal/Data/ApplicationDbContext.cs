@@ -11,4 +11,15 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
 
     public DbSet<Company> Companies => Set<Company>();
     public DbSet<Job> Jobs => Set<Job>();
+    public DbSet<JobApplication> JobApplications => Set<JobApplication>();
+
+    protected override void OnModelCreating(ModelBuilder builder)
+    {
+        base.OnModelCreating(builder);
+
+        // A job seeker can apply to the same job only once
+        builder.Entity<JobApplication>()
+            .HasIndex(a => new { a.JobId, a.ApplicantId })
+            .IsUnique();
+    }
 }

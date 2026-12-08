@@ -11,4 +11,14 @@
 }
 
 <p>Apply before: @Model.Deadline.ToString("yyyy-MM-dd")</p>
+
+@if (User.IsInRole("JobSeeker"))
+{
+    <a asp-controller="Applications" asp-action="Apply" asp-route-jobId="@Model.Id" class="btn btn-primary">Apply now</a>
+}
+else if (User.Identity?.IsAuthenticated != true)
+{
+    <p><a asp-controller="Account" asp-action="Login">Log in</a> as a job seeker to apply for this job.</p>
+}
+
 <a asp-action="Index" class="btn btn-secondary">Back to jobs</a>

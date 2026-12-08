@@ -1,0 +1,33 @@
+@model List<ElevateJobPortal.Models.JobApplication>
+@{ ViewData["Title"] = "My applications"; }
+
+<h2>My applications</h2>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-info">@TempData["Message"]</div>
+}
+
+@if (!Model.Any())
+{
+    <p>You have not applied for any jobs yet. <a asp-controller="Browse" asp-action="Index">Browse jobs</a></p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr><th>Job</th><th>Company</th><th>Applied (UTC)</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+        @foreach (var a in Model)
+        {
+            <tr>
+                <td>@a.Job?.Title</td>
+                <td>@a.Job?.Company?.Name</td>
+                <td>@a.AppliedAt.ToString("yyyy-MM-dd HH:mm")</td>
+                <td>@a.Status</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

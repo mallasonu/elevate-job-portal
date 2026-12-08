@@ -1,0 +1,22 @@
+@model ElevateJobPortal.ViewModels.ApplyViewModel
+@{ ViewData["Title"] = "Apply"; }
+
+<h2>Apply for @ViewBag.JobTitle</h2>
+<p class="text-muted">@ViewBag.CompanyName</p>
+
+<div class="row"><div class="col-md-7">
+<form asp-action="Apply" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="JobId" />
+
+    <div class="mb-3">
+        <label asp-for="CoverLetter" class="form-label"></label>
+        <textarea asp-for="CoverLetter" class="form-control" rows="7"></textarea>
+        <span asp-validation-for="CoverLetter" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Submit application</button>
+    <a asp-controller="Browse" asp-action="Details" asp-route-id="@Model.JobId" class="btn btn-secondary">Cancel</a>
+</form>
+</div></div>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
