@@ -1,0 +1,41 @@
+@model ElevateJobPortal.ViewModels.PagedResult<ElevateJobPortal.Models.Job>
+@{ ViewData["Title"] = "Browse jobs"; }
+
+<h2>Browse jobs</h2>
+<p>@Model.TotalItems job(s) found. Page @Model.Page of @Math.Max(Model.TotalPages, 1).</p>
+
+@if (!Model.Items.Any())
+{
+    <p>No jobs are available right now.</p>
+}
+else
+{
+    foreach (var job in Model.Items)
+    {
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title">@job.Title</h5>
+                <h6 class="card-subtitle mb-2 text-muted">@job.Company?.Name | @job.Location | @job.JobType</h6>
+                <p class="card-text">Apply before @job.Deadline.ToString("yyyy-MM-dd")</p>
+                <a asp-action="Details" asp-route-id="@job.Id" class="btn btn-outline-primary btn-sm">View details</a>
+            </div>
+        </div>
+    }
+
+    <nav>
+        <ul class="pagination">
+            <li class="page-item @(Model.HasPrevious ? "" : "disabled")">
+                <a class="page-link" asp-action="Index" asp-route-page="@(Model.Page - 1)">Previous</a>
+            </li>
+            @for (var i = 1; i <= Model.TotalPages; i++)
+            {
+                <li class="page-item @(i == Model.Page ? "active" : "")">
+                    <a class="page-link" asp-action="Index" asp-route-page="@i">@i</a>
+                </li>
+            }
+            <li class="page-item @(Model.HasNext ? "" : "disabled")">
+                <a class="page-link" asp-action="Index" asp-route-page="@(Model.Page + 1)">Next</a>
+            </li>
+        </ul>
+    </nav>
+}

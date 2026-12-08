@@ -1,0 +1,14 @@
+@model ElevateJobPortal.Models.Job
+@{ ViewData["Title"] = Model.Title; }
+
+<h2>@Model.Title</h2>
+<p class="text-muted">@Model.Company?.Name | @Model.Location | @Model.JobType</p>
+<p>@Model.Description</p>
+
+@if (Model.SalaryMin.HasValue || Model.SalaryMax.HasValue)
+{
+    <p>Salary: NPR @Model.SalaryMin - @Model.SalaryMax</p>
+}
+
+<p>Apply before: @Model.Deadline.ToString("yyyy-MM-dd")</p>
+<a asp-action="Index" class="btn btn-secondary">Back to jobs</a>

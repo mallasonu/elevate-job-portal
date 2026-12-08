@@ -2,6 +2,8 @@
 @using ElevateJobPortal.Models
 @inject SignInManager<ApplicationUser> SignInManager
 
+<li class="nav-item"><a class="nav-link text-dark" asp-controller="Browse" asp-action="Index">Browse jobs</a></li>
+
 @if (SignInManager.IsSignedIn(User))
 {
     @if (User.IsInRole("Company"))
