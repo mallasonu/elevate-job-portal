@@ -4,6 +4,10 @@
 
 @if (SignInManager.IsSignedIn(User))
 {
+    @if (User.IsInRole("Company"))
+    {
+        <li class="nav-item"><a class="nav-link text-dark" asp-controller="Jobs" asp-action="MyJobs">My jobs</a></li>
+    }
     <li class="nav-item"><span class="nav-link text-dark">Hello, @User.Identity?.Name</span></li>
     <li class="nav-item">
         <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">

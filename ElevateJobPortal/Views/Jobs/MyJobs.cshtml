@@ -1,0 +1,34 @@
+@model List<ElevateJobPortal.Models.Job>
+@{ ViewData["Title"] = "My jobs"; }
+
+<h2>My jobs</h2>
+<p><a class="btn btn-primary" asp-action="Create">Add new job</a></p>
+
+@if (!Model.Any())
+{
+    <p>You have not posted any jobs yet.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr><th>Title</th><th>Location</th><th>Type</th><th>Deadline</th><th>Active</th><th></th></tr>
+        </thead>
+        <tbody>
+        @foreach (var job in Model)
+        {
+            <tr>
+                <td>@job.Title</td>
+                <td>@job.Location</td>
+                <td>@job.JobType</td>
+                <td>@job.Deadline.ToString("yyyy-MM-dd")</td>
+                <td>@(job.IsActive ? "Yes" : "No")</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@job.Id">Edit</a> |
+                    <a asp-action="Delete" asp-route-id="@job.Id">Delete</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
